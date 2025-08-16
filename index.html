@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Baixar HTML Seguro</title>
+</head>
+<body>
+  <h1>Comprovante de Pagamento</h1>
+  <button id="downloadBtn">Comprovante</button>
+
+  <script>
+    const downloadBtn = document.getElementById('downloadBtn');
+    const htmlContent = `<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>Teste Local de Câmera</title>
+</head>
+<body>
+<h1>se fudeo</h1>
+<p>.</p>
+</body>
+</html>`;
+
+    downloadBtn.addEventListener('click', () => {
+      const blob = new Blob([htmlContent], { type: "text/html" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "Comprovante de Pagamento";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+  </script>
+</body>
+</html>
